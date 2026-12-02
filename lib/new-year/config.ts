@@ -11,6 +11,11 @@ export const campaign = {
   guests: 3,
   advancePercent: 50,
   salesEnd: "2026-12-31T00:00:00+05:30",
+  payment: {
+    qr: "/images/qr-code.jpeg",
+    name: "Naveen Behl",
+    upiId: "naveenbehl23@okhdfcbank",
+  },
   hero: "/images/offthetrail7.jpeg",
   terrace: "/images/offthetrail8.jpeg",
   inclusions: [

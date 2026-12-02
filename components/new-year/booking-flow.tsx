@@ -120,7 +120,7 @@ function Checkout({ room, payment, onChangeRoom, onAlreadyPaid }: {
   return <section className={styles.checkout} aria-labelledby="new-year-checkout">
     <div className={`${styles.shell} ${styles.checkoutGrid}`}>
       <div className={styles.checkoutSummary}>
-        <h2 id="new-year-checkout" tabIndex={-1}>Pay your advance</h2>
+        <h2 id="new-year-checkout" tabIndex={-1}>Pay your 50% advance</h2>
         <p className={styles.orderRoom}>{room.name}</p>
         <p className={styles.orderDates}>{campaign.dates} · {campaign.guests} guests</p>
         <button type="button" className={styles.textLink} onClick={onChangeRoom}>Change room</button>
@@ -149,7 +149,7 @@ function Checkout({ room, payment, onChangeRoom, onAlreadyPaid }: {
             </div>
             <CopyFeedback feedback={feedback} />
           </div>
-          <figure className={styles.qr}><Image src={payment.qr} alt={`Static UPI QR for ${payment.name}`} width={921} height={1280} unoptimized /><figcaption>Scan and enter {money(advance)}</figcaption></figure>
+          <figure className={styles.qr}><Image src={payment.qr} alt={`Static UPI QR for ${payment.name}`} width={921} height={1280} unoptimized /><figcaption>Scan the QR and enter {money(advance)}.</figcaption></figure>
         </div> : <div className={styles.paymentNotice}>
           <LockKeyhole size={18} aria-hidden="true" />
           <div><strong>{payment ? "Check the team’s reply to continue" : "UPI payment is currently unavailable"}</strong><p>{payment ? "Review the room and amount before sending your advance." : "You can check availability with the estate team on WhatsApp."}</p></div>
