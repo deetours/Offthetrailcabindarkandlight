@@ -1,4 +1,5 @@
 import { Metadata } from "next"
+import Link from "next/link"
 import { ScrollHero } from "@/components/landing-system/scroll-hero"
 import { StoryScene } from "@/components/landing-system/story-scene"
 import { RoomBookingBridge } from "@/components/landing-system/room-booking-bridge"
@@ -11,6 +12,8 @@ import { HostProfileDef } from "@/components/landing-system/host-profile"
 import { PhotoGallery, GalleryPhotoDef } from "@/components/landing-system/photo-gallery"
 import { MobileStickyCta } from "@/components/landing-system/mobile-sticky-cta"
 import { EstateFaq, FaqItemDef } from "@/components/landing-system/estate-faq"
+import { campaign } from "@/lib/new-year/config"
+import { getNewYearSales } from "@/lib/new-year/sales"
 
 export const metadata: Metadata = {
   title: "Off The Trail Dalhousie Estate | Boutique Stay in Dalhousie",
@@ -210,6 +213,15 @@ export default function DalhousieEstatePage() {
         conciergeWhatsApp={process.env.NEXT_PUBLIC_OFFTHETRAIL_WA_NUMBER || "919816315898"}
         conciergePhone="+91 98163 15898"
       />
+
+      {!getNewYearSales().closed && (
+        <aside aria-label="Seasonal package" className="border-y border-white/15 bg-[#17252d] px-6 py-5 text-[#f2efe9]">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2">
+            <div><p className="font-semibold">New Year’s Eve on Bakrota Ridge</p><p className="text-sm text-[#d4d8d3]">{campaign.dates}</p></div>
+            <Link href={campaign.path} className="inline-flex min-h-11 items-center underline underline-offset-4">View the New Year package</Link>
+          </div>
+        </aside>
+      )}
 
       {/* 02 · DECISION SNAPSHOT: The facts, immediately */}
       <section id="overview" className="bg-card/40 border-y border-border py-8 px-6 md:px-12 lg:px-16 relative z-20">

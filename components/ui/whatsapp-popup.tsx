@@ -23,9 +23,11 @@ export function WhatsAppPopup() {
   const [phoneNumber, setPhoneNumber] = useState("")
   const [mounted, setMounted] = useState(false)
   const pathname = usePathname()
+  const isNewYear = pathname === "/new-year" || pathname?.startsWith("/new-year/")
 
   useEffect(() => {
     setMounted(true)
+    if (isNewYear) return
 
     const hostname = typeof window !== "undefined" ? window.location.hostname : ""
     const isDalhousie = 
@@ -56,9 +58,9 @@ export function WhatsAppPopup() {
 
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
-  }, [isOpen, pathname])
+  }, [isNewYear, isOpen, pathname])
 
-  if (!mounted) return null
+  if (!mounted || isNewYear) return null
 
   const hostname = typeof window !== "undefined" ? window.location.hostname : ""
   const isDalhousie = 

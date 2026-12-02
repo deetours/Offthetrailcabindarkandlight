@@ -5,6 +5,14 @@
 
 export type AnalyticsEvent =
   | {
+      action: 'new_year_room_selected' | 'new_year_checkout_opened' | 'new_year_upi_attempt' |
+        'new_year_brief_opened' | 'new_year_shared' | 'new_year_whatsapp_attempt'
+      category: 'engagement'
+      campaign: 'dalhousie-new-year-2027'
+      room?: 'standard' | 'deluxe' | 'super-deluxe'
+      context?: 'availability' | 'payment' | 'arrival' | 'group' | 'brief'
+    }
+  | {
       action: 'booking_cta_click'
       category: 'engagement'
       label?: string
@@ -42,9 +50,10 @@ export function trackEvent(event: AnalyticsEvent) {
   if (typeof window === 'undefined') return
 
   try {
-    if (typeof (window as any).gtag === 'function') {
+    const { gtag } = window as Window & { gtag?: (command: 'event', name: string, params: Record<string, string | undefined>) => void }
+    if (typeof gtag === 'function') {
       const { action, ...params } = event
-      ;(window as any).gtag('event', action, params)
+      gtag('event', action, params)
     }
   } catch (err) {
     // Fail silently in development or when blocked by ad blockers

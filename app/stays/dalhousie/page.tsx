@@ -1,6 +1,8 @@
 import { Metadata } from "next"
 import DalhousieEstatePage from "../dalhousie-estate/page"
 
+export const dynamic = "force-dynamic"
+
 export const metadata: Metadata = {
   title: "Off The Trail Dalhousie Estate | Boutique Hotel in Dalhousie, Himachal Pradesh",
   description:
